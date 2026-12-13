@@ -1,4 +1,6 @@
 local board = require("src.board")
+local bag = require("src.bag")
+local block = require("src.peices")
 
 function love.load()
   board.init()
