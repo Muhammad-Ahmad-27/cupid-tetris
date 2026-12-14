@@ -19,6 +19,30 @@ board.peicecol = {
 }
 
 board.grid = {}
+
+function board.clean()
+  local i = board.rows
+  while (i >= 1) do
+    local flg = true
+    for j = 1, board.cols do
+      if (board.grid[i][j] == 0) then
+        flg = false
+      end
+    end
+
+    if flg then
+      table.remove(board.grid, i)
+      local temp = {}
+      for j = 1, board.cols do
+        temp[j] = 0
+      end
+      table.insert(board.grid, 1, temp)
+    else
+      i = i - 1
+    end
+  end
+end
+
 function board.init()
   for i = 1, board.rows do
     board.grid[i] = {}
