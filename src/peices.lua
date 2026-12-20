@@ -120,6 +120,27 @@ function block.posCC(x, y, typ, rot)
   return false
 end
 
+function block.pos180(x, y, typ, rot)
+  crot = rot + 1
+  crot = crot % 4
+  crot = crot + 1
+
+  local cx = x
+  local cy = y
+
+  if typ == 1 then
+    local mid = rot % 4 + 1
+    cx = cx + block.pivotC[rot][1] + block.pivotC[mid][1]
+    cy = cy + block.pivotC[rot][2] + block.pivotC[mid][2]
+  end
+
+  if block.pos(cx, cy, typ, crot) then
+    return true, cx, cy
+  end
+
+  return false
+end
+
 function block.draw(x, y, typ, rot)
   love.graphics.setColor(board.peicecol[typ])
 
@@ -155,6 +176,14 @@ function block.drawC(x, y, typ, rot)
 
   if F then
     block.draw(cx, cy, typ, rot % 4 + 1)
+  end
+end
+
+function block.draw180(x, y, typ, rot)
+  F, cx, cy = block.pos180(x, y, typ, rot)
+
+  if F then
+    block.draw(cx, cy, typ, (rot + 1) % 4 + 1)
   end
 end
 
@@ -199,6 +228,8 @@ function block.rotC()
   return false
 end
 
+
+
 function block.rotCC()
   local C = block.cur
   if not C or block.lost then
@@ -210,6 +241,23 @@ function block.rotCC()
     C.x = cx
     C.y = cy
     C.rot = (C.rot + 2) % 4 + 1
+    block.tdone = 0
+    return true
+  end
+  return false
+end
+
+function block.rot180()
+  local C = block.cur
+  if not C or block.lost then
+    return false
+  end
+
+  F, cx, cy = block.pos180(C.x, C.y, C.typ, C.rot)
+  if F then
+    C.x = cx
+    C.y = cy
+    C.rot = (C.rot + 1) % 4 + 1
     block.tdone = 0
     return true
   end

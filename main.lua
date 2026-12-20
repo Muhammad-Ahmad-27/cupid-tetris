@@ -30,6 +30,11 @@ function love.draw()
 end
 
 function love.keypressed(key)
+
+  if (key == "r") then
+    love.load()
+  end
+
   if block.lost then
     return
   end
@@ -42,6 +47,10 @@ function love.keypressed(key)
   end
 
   if (key == "down") then
+    block.rot180()
+  end
+
+  if (key == "s") then
     block.mvg()
   end
 
